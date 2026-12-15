@@ -1,0 +1,18 @@
+[
+ "temperature",
+ "reflectivity",
+ "rain_rate",
+ "precipitation",
+ "snow_depth",
+ "relative_humidity",
+ "dewpoint",
+ "precipitable_water",
+ "potential_vorticity",
+ "cape",
+ "wind_speed",
+ "cloud_cover",
+ "uv_index",
+ "temp_anomaly",
+ "precip_anomaly",
+ "velocity"
+]

@@ -1,0 +1,64 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cmclimate"
+dynamic = ["version"]
+description = "Colour-vision-friendly colormaps for weather and climate, anchored to physical values"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [{ name = "cmclimate contributors" }]
+keywords = [
+  "colormap", "colourmap", "matplotlib", "meteorology", "climate", "weather",
+  "radar", "reflectivity", "temperature", "colorblind", "cvd", "accessibility",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Framework :: Matplotlib",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Atmospheric Science",
+  "Topic :: Scientific/Engineering :: Visualization",
+]
+dependencies = ["numpy>=1.21", "matplotlib>=3.6"]
+
+[project.optional-dependencies]
+tools = ["colorspacious>=1.1"]
+test = ["pytest>=7", "colorspacious>=1.1"]
+docs = [
+  "sphinx>=7",
+  "furo",
+  "sphinx-copybutton",
+  "colorspacious>=1.1",
+]
+design = ["colorspacious>=1.1", "scipy"]
+
+[project.urls]
+Documentation = "https://cmclimate.readthedocs.io"
+Source = "https://github.com/SanderKeulers/cmclimate"
+Issues = "https://github.com/SanderKeulers/cmclimate/issues"
+
+[tool.hatch.version]
+path = "src/cmclimate/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cmclimate"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/cmclimate", "tests", "design/*.py", "docs", "README.md", "LICENSE", "CHANGELOG.rst"]
+exclude = ["docs/_build", "docs/gallery", "design/_preview"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = [
+  "error::DeprecationWarning:cmclimate.*",
+  "error::PendingDeprecationWarning:cmclimate.*",
+  "ignore::SyntaxWarning",
+]
+
+[tool.ruff]
+line-length = 100
