@@ -18,30 +18,33 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest]
-        python: ["3.9", "3.10", "3.11", "3.12", "3.13"]
+        python: ["3.10", "3.11", "3.12", "3.13", "3.14"]
         deps: ["latest"]
         include:
           - os: windows-latest
-            python: "3.13"
+            python: "3.14"
             deps: "latest"
           - os: macos-latest
-            python: "3.13"
+            python: "3.14"
             deps: "latest"
           - os: ubuntu-latest
-            python: "3.9"
+            python: "3.10"
             deps: "oldest"
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python }}
-      - name: Install
+      - name: Install (latest dependencies)
+        if: matrix.deps == 'latest'
         run: |
           python -m pip install --upgrade pip
           python -m pip install ".[test]"
-      - name: Pin oldest supported versions
+      - name: Install (oldest supported numpy & matplotlib)
         if: matrix.deps == 'oldest'
-        run: python -m pip install "numpy==1.21.*" "matplotlib==3.6.*"
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "numpy==1.23.*" "matplotlib==3.6.*" ".[test]"
       - name: Test
         run: python -m pytest -v
 
@@ -49,8 +52,8 @@ jobs:
     name: colour tables match design/maps.py
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - run: python -m pip install ".[design]"
@@ -59,13 +62,13 @@ jobs:
   docs:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - run: python -m pip install ".[docs]"
       - run: python -m sphinx -W --keep-going -b html docs docs/_build/html
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: docs-html
           path: docs/_build/html

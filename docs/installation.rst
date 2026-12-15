@@ -1,7 +1,7 @@
 Installation
 ============
 
-cmclimate needs Python ≥ 3.9, numpy and matplotlib ≥ 3.6.
+cmclimate needs Python ≥ 3.10, numpy ≥ 1.23 and matplotlib ≥ 3.6.
 
 .. code-block:: bash
 
